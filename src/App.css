@@ -31,6 +31,15 @@
   padding: 2em;
 }
 
+h1 {
+  font-size: 3em;
+  margin: 0.2em auto;
+}
+
+.ptitTitre {
+  margin-bottom: 2em;
+}
+
 .read-the-docs {
   color: #888;
 }

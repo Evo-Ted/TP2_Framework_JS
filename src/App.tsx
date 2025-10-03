@@ -7,7 +7,7 @@ const task = {
   description: "",
   dueDate: "",
   done: false,
-  createdAt: new Date().getDate(),
+  createdAt: new Date().toLocaleDateString(),
 };
 
 function App() {
@@ -24,7 +24,7 @@ function App() {
       description,
       dueDate,
       done: false,
-      createdAt: new Date().getDate(),
+      createdAt: new Date().toLocaleDateString(),
     };
 
     setTasks([...tasks, newTask]);
@@ -38,19 +38,31 @@ function App() {
     setTasks(updatedTasks);
   };
 
+  const handleToggleDone = (id: string) => {
+    setTasks(tasks.map(task =>
+      task.id === id ? { ...task, done: !task.done } : task
+    ));
+  };
+
   return (
     <>
       <div>
         <h1>To-Do List</h1>
-        <p>Vous avez {tasks.length} tâches à faire</p>
+        <p className="ptitTitre">{tasks.length === 0 ? "Vous n'avez pas de tâche à faire" : "Vous avez " + tasks.length + " tâches à faire"}</p>
         <div className="main-content">
-          <div className="task-list">
+          <div className="task-list" style={tasks.length === 0 ? { display: 'none' } : {}}>
             {tasks.map((task) => (
               <div className="task-card" key={task.id}>
                 <button className='task-delete-btn' onClick={() => handleDeleteTask(task.id)}>X</button>
+                <input
+                  type="checkbox"
+                  checked={task.done}
+                  onChange={() => handleToggleDone(task.id)}
+                  style={{ marginRight: "0.5em" }}
+                />
                 <strong>{task.title}</strong>
                 <p>{task.description}</p>
-                <p>{task.dueDate === "" ? "" : "A faire pour : " + task.dueDate}</p>
+                <p>{task.dueDate === "" ? "Aucune échéance" : "A faire pour : " + task.dueDate}</p>
                 <p>Status : {task.done ? "Tâche terminée" : "Tâche en cours..."}</p>
                 <p>Créer le : {task.createdAt.toString()}</p>
               </div>
@@ -81,7 +93,7 @@ function App() {
                 value={dueDate}
                 onChange={e => setDueDate(e.target.value)}
               /> <br />
-              <button id="submit-button" type="submit" disabled={title.length < 3}>Ajouter une tâche</button>
+              <button id="submit-button" type="submit" disabled={title.length < 3 || dueDate < new Date().toISOString().split("T")[0] && !dueDate === false}>Ajouter une tâche</button>
             </form>
           </div>
         </div>
