@@ -68,6 +68,18 @@ h1 {
   transition: box-shadow 0.2s;
 }
 
+.task-card input[type="checkbox"] {
+  accent-color: #646cff;      /* Couleur personnalisée */
+  width: 1.3em;
+  height: 1.3em;
+  margin-right: 0.7em;
+  cursor: pointer;
+  vertical-align: middle;
+  border-radius: 4px;
+  box-shadow: 0 0 2px #646cff44;
+  transition: box-shadow 0.2s;
+}
+
 .task-delete-btn {
   position: absolute;
   top: 0.7em;
