@@ -5,12 +5,6 @@
   text-align: center;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
 .logo:hover {
   filter: drop-shadow(0 0 2em #646cffaa);
 }
@@ -44,19 +38,49 @@
 .task-list {
   display: flex;
   flex-direction: row;
-  gap: 1.5em;
-  margin: 2em 0;
-  flex-wrap: wrap; /* Permet le retour à la ligne si trop de tâches */
+  flex-wrap: wrap;
+  gap: 2em;           /* Espace horizontal et vertical entre les cartes */
+  background: #f5f5f5;
+  border-radius: 8px;
+  padding: 2em;       /* Espace intérieur autour des cartes */
+  justify-content: flex-start; /* Alignement à gauche */
+  flex: 3;
+  min-width: 0;
 }
 
 .task-card {
-  background: #f5f5f5;
-  border-radius: 8px;
+  position: relative;
   box-shadow: 0 2px 8px rgba(0,0,0,0.05);
   padding: 1.5em;
   text-align: left;
-  transition: box-shadow 0.2s;
+  background-color: #bfbbbb;
+  border-radius: 5%;
   color: black;
+  transition: box-shadow 0.2s;
+}
+
+.task-delete-btn {
+  position: absolute;
+  top: 0.7em;
+  right: 0.7em;
+  background: #ff4d4d;
+  color: white;
+  border: none;
+  border-radius: 10%;
+  width: 2em;
+  height: 2em;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1em;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.task-delete-btn:hover {
+  background: #d90429;
 }
 
 .task-card:hover {
@@ -78,4 +102,72 @@
 .task-status {
   font-size: 0.95em;
   color: #888;
+}
+
+.main-content {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 2em;
+  justify-content: space-between; /* Sépare bien les deux colonnes */
+}
+
+.task-form {
+  flex: none;
+  width: 320px;         /* Largeur fixe */
+  max-width: 350px;
+  min-width: 280px;
+  align-self: flex-start; /* Reste en haut */
+  margin-left: auto;      /* Pousse le formulaire à droite */
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  padding: 2em;
+  font-weight: bold;
+  text-align: left;
+  color: rgb(0, 0, 0);
+}
+
+.task-form input[type="text"],
+.task-form input[type="date"] {
+  width: 100%;
+  font-weight: bold;
+  padding: 0.7em 1em;
+  margin-bottom: 1em;
+  border: 2px solid #bbb;
+  border-radius: 6px;
+  background: #f5f5f5;
+  font-size: 1em;
+  color: #000000;
+  transition: border 0.2s, box-shadow 0.2s;
+  box-sizing: border-box;
+}
+
+.task-form input[type="text"]:focus,
+.task-form input[type="date"]:focus {
+  border-color: #646cff;
+  box-shadow: 0 0 4px #646cff44;
+  outline: none;
+}
+
+.task-form input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+}
+
+#submit-button {
+  padding: 0.7em 1.5em;
+  background: #646cff;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 1em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 0.5em;
+}
+
+#submit-button:disabled {
+  background: #bbb;
+  cursor: not-allowed;
 }
