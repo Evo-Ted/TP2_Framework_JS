@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState , useEffect } from 'react'
 import './App.css'
 
 const task = {
@@ -26,24 +26,32 @@ function App() {
       done: false,
       createdAt: new Date().getDate(),
     };
+
     setTasks([...tasks, newTask]);
     setTitle("");
     setDescription("");
     setDueDate("");
   };
 
+  const handleDeleteTask = (id: string) => {
+    const updatedTasks = tasks.filter(task => task.id !== id);
+    setTasks(updatedTasks);
+  }
+
   return (
     <>
       <div>
         <h1>To-Do List</h1>
+        <p>Vous avez {tasks.length} tâches à faire</p>
         <div className="task-card">
-          <ul>
+          <ul className="task-list">
             {tasks.map((task) => (
               <li key={task.id}>
+                <button onClick={() => handleDeleteTask(task.id)}>Supprimer</button>
                 <strong>{task.title}</strong>
                 <p>{task.description}</p>
-                <p>A faire pour : {task.dueDate}</p>
-                <p>{task.done ? "Tâche terminée" : "Tâche en cours"}</p>
+                <p>{task.dueDate === "" ? "" : "A faire pour : " + task.dueDate}</p>
+                <p>Status : {task.done ? "Tâche terminée" : "Tâche en cours..."}</p>
                 <p>Créer le : {task.createdAt.toString()}</p>
               </li>
             ))}

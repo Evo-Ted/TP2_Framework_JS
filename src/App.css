@@ -43,9 +43,10 @@
 
 .task-list {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   gap: 1.5em;
   margin: 2em 0;
+  flex-wrap: wrap; /* Permet le retour à la ligne si trop de tâches */
 }
 
 .task-card {
